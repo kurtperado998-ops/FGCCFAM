@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Analytics | FGCC Media</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .analytics-wrap { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent-main); text-decoration: none; font-weight: 700; margin-bottom: 2rem; transition: opacity 0.2s; }
+        .back-link:hover { opacity: 0.7; }
+        
+        .log-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        .log-table th { text-align: left; padding: 1rem; color: var(--accent-main); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px solid var(--border-color); }
+        .log-table td { padding: 1rem; font-size: 0.85rem; color: var(--text-primary); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .log-table tr:hover td { background: rgba(16, 185, 129, 0.02); }
+        
+        .empty-state { text-align: center; padding: 4rem 2rem; color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+    <div class="analytics-wrap">
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> BACK TO DASHBOARD</a>
+        
+        <header class="header">
+            <div>
+                <h1><i class="fa-solid fa-chart-line"></i> Dashboard Analytics</h1>
+                <p style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.2rem;">VISIT HISTORY & DATA LOGS</p>
+            </div>
+            <button onclick="clearLogs()" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid #ef4444; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 0.7rem;">CLEAR DATA</button>
+        </header>
+
+        <section class="card">
+            <table class="log-table">
+                <thead>
+                    <tr>
+                        <th>Time (PST)</th>
+                        <th>Device / Platform</th>
+                        <th>Browser Info</th>
+                    </tr>
+                </thead>
+                <tbody id="log-body">
+                    <!-- Data populated here -->
+                </tbody>
+            </table>
+            <div id="empty-msg" class="empty-state" style="display:none;">
+                <i class="fa-solid fa-ghost" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.2;"></i>
+                <p>No visits recorded yet.</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'fgcc_logs';
+        
+        function renderLogs() {
+            const logs = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            const body = document.getElementById('log-body');
+            const empty = document.getElementById('empty-msg');
+            
+            if (logs.length === 0) {
+                body.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            
+            empty.style.display = 'none';
+            body.innerHTML = logs.map(log => `
+                <tr>
+                    <td><strong>${log.time}</strong></td>
+                    <td><span class="badge badge-Low" style="font-size:0.6rem; padding:0.1rem 0.3rem;">${log.platform}</span></td>
+                    <td style="opacity:0.6; font-size:0.75rem;">${log.browser}</td>
+                </tr>
+            `).join('');
+        }
+
+        function clearLogs() {
+            if (confirm('Are you sure you want to delete all visit history?')) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
+                renderLogs();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', renderLogs);
+    </script>
+</body>
+</html>

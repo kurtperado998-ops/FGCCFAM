@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FGCC Media Team | Master Suite</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-wrap">
+        <header class="header">
+            <div style="display:flex; align-items:center; gap:1.25rem;">
+                <div class="menu-toggle" id="open-sidebar">
+                    <i class="fa-solid fa-bars" style="font-size:1.4rem; cursor:pointer; color:var(--accent-main)"></i>
+                </div>
+                <div style="display:flex; align-items:center; gap:1rem;">
+                    <img src="logo.png" alt="FGCC Logo" onerror="this.src='https://ui-avatars.com/api/?name=FGCC&background=10b981&color=fff'" style="height:50px; width:50px; border-radius:50%; object-fit:cover; border:2px solid var(--accent-main); box-shadow:0 0 15px rgba(16, 185, 129, 0.3);">
+                    <div>
+                        <h1>FGCC MEDIA TEAM</h1>
+                        <p style="color: var(--text-secondary); font-size: 0.75rem;">MINISTRY OPERATIONS COMMAND CENTER</p>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <span id="current-date" style="color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;"></span>
+                <div class="date-chip" style="background:var(--card-bg); padding:0.4rem 0.8rem; border-radius:6px; font-size:0.75rem; border:1px solid var(--border-color);">FGCC PROD</div>
+            </div>
+        </header>
+
+        <!-- MANAGEMENT SIDEBAR -->
+        <aside class="sidebar-aside" id="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-gear"></i> Management</h2>
+                <i class="fa-solid fa-xmark close-sidebar" id="close-sidebar"></i>
+            </div>
+            
+            <div class="sidebar-content">
+                <!-- Analytics Section -->
+                <div class="side-module">
+                    <a href="analytics.html" class="side-link"><i class="fa-solid fa-chart-simple"></i> Activity Logs / Analytics</a>
+                </div>
+
+                <!-- Announcements Section -->
+                <div class="side-module">
+                    <h3><i class="fa-solid fa-bullhorn"></i> Announcements</h3>
+                    <div class="input-wrap side-input">
+                        <input type="text" id="side-ann" placeholder="Add update...">
+                        <button id="add-ann-btn">+</button>
+                    </div>
+                    <div id="ann-container" class="side-scroll"></div>
+                </div>
+
+                <!-- Money Tracker Section -->
+                <div class="side-module">
+                    <h3><i class="fa-solid fa-wallet"></i> Fund Tracker</h3>
+                    <div class="money-card">
+                        <div class="balance-label">Current Balance</div>
+                        <div class="balance-val" id="money-total">₱ 0.00</div>
+                    </div>
+                    <div class="input-wrap side-input">
+                        <select id="money-type"><option value="in">+</option><option value="out">-</option></select>
+                        <input type="text" id="money-desc" placeholder="Desc">
+                        <input type="number" id="money-amt" placeholder="₱" style="width:60px;">
+                        <button id="add-money-btn">+</button>
+                    </div>
+                    <div id="money-container" class="side-scroll"></div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- NEW HERO SECTION -->
+        <section class="hero-banner">
+            <div class="hero-content">
+                <div class="hero-label"><i class="fa-solid fa-calendar-star"></i> EGR EVENT COUNTDOWN</div>
+                <div id="egr-display-hero" class="hero-timer">
+                    <!-- Populated by JS -->
+                </div>
+                <div class="hero-date">APRIL 30, 2026</div>
+            </div>
+        </section>
+
+        <main class="dashboard-grid">
+            <!-- ROW 1: SUNDAY COMMAND & TRACKING -->
+            <section class="card card-live col-span-1">
+                <h2><i class="fa-solid fa-chart-line"></i> Engagement Stats</h2>
+                <div class="input-wrap">
+                    <select id="st-plat"><option value="FB">FB</option><option value="IG">IG</option><option value="YT">YT</option></select>
+                    <input type="text" id="st-met" placeholder="Reach/Likes">
+                    <input type="number" id="st-val" placeholder="0" style="flex:0 0 50px;">
+                    <button id="add-st-btn">+</button>
+                </div>
+                <div class="content scroll-content" id="stats-container"></div>
+            </section>
+            
+
+
+            <section class="card card-live col-span-1">
+                <h2><i class="fa-solid fa-users-gear"></i> Volunteer Roster</h2>
+                <div class="input-wrap">
+                    <select id="vol-pos"><option value="Cam">Cam</option><option value="Audio">Audio</option><option value="PC">Lyrics</option><option value="Livestream">Live</option></select>
+                    <input type="text" id="vol-name" placeholder="Name">
+                    <button id="add-vol-btn">+</button>
+                </div>
+                <div class="content scroll-content" id="vol-container"></div>
+            </section>
+
+            <section class="card card-live col-span-1">
+                <h2><i class="fa-solid fa-microphone-lines"></i> Sermon Prep</h2>
+                <div class="input-wrap">
+                    <input type="text" id="ser-spk" placeholder="Speaker">
+                    <input type="text" id="ser-tl" placeholder="Title">
+                    <button id="add-ser-btn">+</button>
+                </div>
+                <div class="content scroll-content" id="ser-container"></div>
+            </section>
+
+            <section class="card card-live col-span-1">
+                <h2><i class="fa-solid fa-music"></i> Worship Assets</h2>
+                <div class="input-wrap">
+                    <input type="text" id="wsh-song" placeholder="Song/Asset Name">
+                    <button id="add-wsh-btn">+</button>
+                </div>
+                <div class="content scroll-content" id="wsh-container"></div>
+            </section>
+
+            <!-- ROW 2: LIVE READINESS -->
+            <section class="card card-live col-span-1">
+                <h2><i class="fa-solid fa-signal"></i> Broadcast Health</h2>
+                <div class="input-wrap">
+                    <select id="bh-plat"><option value="FB">FB</option><option value="YT">YT</option><option value="Audio">Audio</option></select>
+                    <input type="text" id="bh-stat" placeholder="Status (Excellent / 4500kbps)">
+                    <button id="add-bh-btn">+</button>
+                </div>
+                <div class="content scroll-content" id="bh-container"></div>
+            </section>
+
+            <section class="card card-live col-span-1">
+                <h2><i class="fa-solid fa-stopwatch"></i> Pre-Service (15m)</h2>
+                <div class="input-wrap">
+                    <input type="text" id="pre-task" placeholder="Checklist item...">
+                    <button id="add-pre-btn">+</button>
+                </div>
+                <div class="content scroll-content" id="pre-container"></div>
+            </section>
+
+            <section class="card verse-card col-span-1">
+                <h2><i class="fa-solid fa-cross"></i> Verse of the Day</h2>
+                <div class="input-wrap" style="justify-content: center;">
+                    <button id="get-v-btn" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                        <i class="fa-solid fa-shuffle"></i> Get New NKJV Verse
+                    </button>
+                </div>
+                <div class="content" id="verse-container"></div>
+            </section>
+
+            <section class="card card-live col-span-1" id="alerts-card">
+                <h2><i class="fa-solid fa-triangle-exclamation"></i> Service Alerts</h2>
+                
+                <!-- Quick Actions Area -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-bottom: 0.8rem;">
+                    <button class="quick-alt red" onclick="addAlt('Audio Lag!', 'crit')">Audio</button>
+                    <button class="quick-alt red" onclick="addAlt('Stream Down!', 'crit')">Stream</button>
+                    <button class="quick-alt yellow" onclick="addAlt('Fix Lyrics', 'warn')">Lyrics</button>
+                    <button class="quick-alt blue" onclick="addAlt('Done/Fixed', 'info')">Fixed</button>
+                </div>
+
+                <div class="input-wrap">
+                    <select id="alt-lv" style="flex: 0 0 50px;"><option value="info">💬</option><option value="warn">⚠️</option><option value="crit">🚨</option></select>
+                    <input type="text" id="alt-msg" placeholder="Team note...">
+                    <button id="add-alt-btn">+</button>
+                </div>
+                <div class="content scroll-content" id="alt-container"></div>
+            </section>
+
+            <!-- ROW 3: PRODUCTION HUB -->
+            <section class="card col-span-2">
+                <h2><i class="fa-solid fa-folder-tree"></i> Project Overview</h2>
+                <div class="input-wrap">
+                    <input type="text" id="pj-title" placeholder="Project Name">
+                    <input type="text" id="pj-tag" placeholder="Type (Highlight)">
+                    <button id="add-pj-btn">+</button>
+                </div>
+                <div class="content scroll-content" id="pj-container"></div>
+            </section>
+
+            <section class="card col-span-2">
+                <h2><i class="fa-solid fa-timeline"></i> Editing Flux (Kanban)</h2>
+                <div class="input-wrap">
+                    <select id="kf-stage"><option value="raw">Raw</option><option value="edit">Edit</option><option value="rev">Revision</option><option value="final">Final</option></select>
+                    <input type="text" id="kf-title" placeholder="Clip title...">
+                    <button id="add-kf-btn">+</button>
+                </div>
+                <div class="workflow-container">
+                    <div class="kanban-col"><h3>Raw</h3><div class="k-items" id="kf-raw"></div></div>
+                    <div class="kanban-col"><h3>Edit</h3><div class="k-items" id="kf-edit"></div></div>
+                    <div class="kanban-col"><h3>Rev</h3><div class="k-items" id="kf-rev"></div></div>
+                    <div class="kanban-col"><h3>Final</h3><div class="k-items" id="kf-final"></div></div>
+                </div>
+            </section>
+
+            <!-- ROW 4: DAILY PRODUCTION -->
+            <section class="card col-span-1">
+                <h2><i class="fa-regular fa-calendar-check"></i> Content Calendar</h2>
+                <div class="input-wrap">
+                    <input type="text" id="cc-date" placeholder="Date" style="flex:0 0 60px;">
+                    <input type="text" id="cc-title" placeholder="Post Topic">
+                    <button id="add-cc-btn">+</button>
+                </div>
+                <div class="content scroll-content" id="cc-container"></div>
+            </section>
+
+            <section class="card col-span-1">
+                <h2><i class="fa-solid fa-list-check"></i> Action Items</h2>
+                <div class="input-wrap">
+                    <select id="ai-pri"><option value="High">H</option><option value="Med">M</option><option value="Low">L</option></select>
+                    <input type="text" id="ai-text" placeholder="Task...">
+                    <button id="add-ai-btn">+</button>
+                </div>
+                <div class="content scroll-content" id="ai-container"></div>
+            </section>
+
+            <section class="card col-span-1">
+                <h2><i class="fa-solid fa-battery-three-quarters"></i> Gear & Inventory</h2>
+                <div class="input-wrap">
+                    <input type="text" id="gr-item" placeholder="Gear name...">
+                    <button id="add-gr-btn">+</button>
+                </div>
+                <div class="content scroll-content" id="gr-container"></div>
+            </section>
+
+            <section class="card col-span-1">
+                <h2><i class="fa-regular fa-lightbulb"></i> Creative Concepts</h2>
+                <textarea class="notepad" id="ms-notepad" placeholder="Brainstorming area... syncs automatically."></textarea>
+            </section>
+
+            <!-- ROW 5: COLLABORATION -->
+            <section class="card col-span-2">
+                <h2><i class="fa-solid fa-comments"></i> Team Feed</h2>
+                <div class="input-wrap">
+                    <input type="text" id="tf-name" placeholder="Name" style="flex:0 0 70px;">
+                    <input type="text" id="tf-msg" placeholder="Post an update...">
+                    <button id="add-tf-btn">+</button>
+                </div>
+                <div class="content scroll-content" id="tf-container"></div>
+            </section>
+
+
+
+            <!-- ROW 6: OPERATIONS HUB -->
+            <section class="card col-span-2">
+                <h2><i class="fa-solid fa-link"></i> Media Resource Hub</h2>
+                <div class="input-wrap">
+                    <input type="text" id="lib-name" placeholder="Label (Canva)" style="flex:0 0 100px;">
+                    <input type="text" id="lib-url" placeholder="URL (https://...)">
+                    <button id="add-lib-btn">+</button>
+                </div>
+                <div class="content" id="links-container" style="display:flex; flex-wrap:wrap; gap:0.5rem; padding:0.5rem 0;"></div>
+            </section>
+
+
+
+            <!-- ROW 6: SECONDARY TASKS -->
+            <section class="card col-span-4">
+                <h2><i class="fa-solid fa-check-double"></i> Personal / Quick Tasks</h2>
+                <div class="input-wrap">
+                    <select id="pt-pri"><option value="High">H</option><option value="Med">M</option><option value="Low">L</option></select>
+                    <input type="text" id="pt-text" placeholder="Private task for you...">
+                    <button id="add-pt-btn">+</button>
+                </div>
+                <div class="content scroll-content" id="personal-container" style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;"></div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
